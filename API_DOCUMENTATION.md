@@ -5,15 +5,16 @@
 1. Overview
 2. Base URL
 3. Authentication
-4. HTTP Methods
-5. Request Format
-6. Response Format
-7. Response Fields
-8. HTTP Status Codes
-9. Pagination
-10. Filtering
-11. Endpoints
-12. Error Handling
+4. Browser / HTTPS Access
+5. HTTP Methods
+6. Request Format
+7. Response Format
+8. Response Fields
+9. HTTP Status Codes
+10. Pagination
+11. Filtering
+12. Endpoints
+13. Error Handling
 
 ---
 
@@ -81,6 +82,28 @@ curl "https://aaii-indicator-api-832081557693.europe-west2.run.app/aaii/latest?a
 |-------------|---------------|
 | 401 | `{"detail": "API Key required. Provide 'api_key' query parameter or 'X-API-Key' header."}` |
 | 403 | `{"detail": "Invalid API Key"}` |
+
+---
+
+## Browser / HTTPS Access
+
+All endpoints are GET-only and accept the API key as a query parameter, so you can open them directly in a browser.
+
+### Quick Access URLs
+
+| Endpoint | URL |
+|----------|-----|
+| Health Check | `https://aaii-indicator-api-832081557693.europe-west2.run.app/` |
+| Latest Indicator | `https://aaii-indicator-api-832081557693.europe-west2.run.app/indicators/latest?api_key=YOUR_API_KEY` |
+| Indicators List | `https://aaii-indicator-api-832081557693.europe-west2.run.app/indicators?api_key=YOUR_API_KEY` |
+| Indicator by Date | `https://aaii-indicator-api-832081557693.europe-west2.run.app/indicators/{YYYY-MM-DD}?api_key=YOUR_API_KEY` |
+| Date Range | `https://aaii-indicator-api-832081557693.europe-west2.run.app/indicators/range?start_date={YYYY-MM-DD}&end_date={YYYY-MM-DD}&api_key=YOUR_API_KEY` |
+| AAII Latest | `https://aaii-indicator-api-832081557693.europe-west2.run.app/aaii/latest?api_key=YOUR_API_KEY` |
+| AAII Summary | `https://aaii-indicator-api-832081557693.europe-west2.run.app/aaii/summary?api_key=YOUR_API_KEY` |
+| AAII Trend | `https://aaii-indicator-api-832081557693.europe-west2.run.app/aaii/trend?api_key=YOUR_API_KEY` |
+| AAII Extreme | `https://aaii-indicator-api-832081557693.europe-west2.run.app/aaii/extreme?api_key=YOUR_API_KEY` |
+
+Replace `YOUR_API_KEY` with your actual API key. All responses are JSON.
 
 ---
 
